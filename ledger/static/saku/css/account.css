@@ -1,0 +1,134 @@
+/* Halaman masuk dan daftar */
+.welcome {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 30px 80px -30px #0d4a3d55;
+  border: 1px solid var(--line);
+  margin: 3vh auto;
+  max-width: 980px
+}
+
+.intro,
+.account {
+  padding: clamp(28px, 5vw, 62px);
+  align-self: center
+}
+
+.intro {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle at 85% 95%, #24896a, transparent 55%), radial-gradient(circle at 0 0, #1a6b55, transparent 50%), #0d4a3d
+}
+
+.perks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+  color: #e4f2ea;
+  font-size: 14px;
+  font-weight: 600
+}
+
+.perks li {
+  display: flex;
+  gap: 10px;
+  align-items: center
+}
+
+.perks span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ffffff1c;
+  font-size: 13px
+}
+
+.intro svg {
+  animation: float 5s ease-in-out infinite
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px)
+  }
+}
+
+.account h1 {
+  font-size: 30px
+}
+
+.alt {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line)
+}
+
+.intro h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  letter-spacing: -2px
+}
+
+.intro p {
+  color: #d4e8de;
+  max-width: 300px
+}
+
+.intro svg {
+  width: 100%;
+  max-height: 240px;
+  margin: 22px auto 0
+}
+
+.account form {
+  margin: 26px 0 20px
+}
+
+.account p:last-child {
+  text-align: center;
+  font-size: 14px;
+  margin: 0
+}
+
+@media(max-width:720px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    margin: 0 auto;
+    max-width: 460px
+  }
+
+  .intro {
+    position: relative;
+    padding: 22px
+  }
+
+  .intro h1 {
+    font-size: 26px;
+    letter-spacing: -1px;
+    margin: 0
+  }
+
+  .intro p,
+  .perks {
+    display: none
+  }
+
+  .intro svg {
+    position: absolute;
+    right: 3%;
+    width: 32%;
+    margin: 0
+  }
+
+  .account {
+    padding: 24px
+  }
+}

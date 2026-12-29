@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+*.sqlite3
+.saku-brevo.json
+.DS_Store
+staticfiles/

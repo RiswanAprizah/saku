@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'saku/css/home.css' %}">{% endblock %}
+{% block content %}
+<div class="row heading rise">
+<div><h1>Halo, {{ username }} 👋</h1><p>Begini kondisi keuanganmu bulan ini.</p></div>
+<nav class="month" aria-label="Pilih bulan">
+{% if prev.year >= 1900 %}<a aria-label="Bulan sebelumnya" href="?bulan={{ prev|date:'Y-m' }}">‹</a>{% endif %}
+<b>{{ month|date:"F Y" }}</b>
+{% if next.year <= 9998 %}<a aria-label="Bulan berikutnya" href="?bulan={{ next|date:'Y-m' }}">›</a>{% endif %}
+</nav>
+</div>
+<div class="stats">
+<div class="card hero rise">
+<span class="label">💰 Saldo semua bulan</span>
+<strong>{{ balance }}</strong>
+<div class="meta"><span class="chip">Selisih {{ month|date:"M" }}: {% if not net_negative %}+{% endif %}{{ net }}</span><span class="chip">{{ count }} transaksi</span></div>
+</div>
+<div class="card stat rise" style="animation-delay:.06s">
+<div class="top"><span class="icon in">↓</span>Pemasukan · {{ month|date:"M" }}</div>
+<strong class="in">{{ income }}</strong>
+<small style="margin-top:6px">Tercatat bulan {{ month|date:"F" }}</small>
+</div>
+<div class="card stat rise" style="animation-delay:.12s">
+<div class="top"><span class="icon out">↑</span>Pengeluaran · {{ month|date:"M" }}</div>
+<strong class="out">{{ expense }}</strong>
+<div class="bar{% if spent < 80 %} ok{% endif %}" title="{{ spent }}% dari pemasukan"><i style="width:{{ spent }}%"></i></div>
+<small style="margin-top:6px">{{ spent }}% dari pemasukan terpakai</small>
+</div>
+</div>
+<div class="grid">
+<form method="post" class="card rise" style="animation-delay:.16s">
+<div class="title"><h2>✍️ Tambah transaksi</h2></div>
+{% csrf_token %}{{ form.as_div }}
+<button class="primary">Simpan transaksi</button>
+</form>
+<section class="card rise" style="animation-delay:.2s">
+<div class="title"><h2>🧾 Riwayat · {{ month|date:"F Y" }}</h2><span class="count">{{ count }}</span></div>
+{% for entry in page %}
+<div class="item">
+<span class="icon {{ entry.kind }}">{% if entry.kind == 'in' %}↓{% else %}↑{% endif %}</span>
+<div class="text"><b>{{ entry.title }}</b><small>{{ entry.date|date:"j M Y" }} · {{ entry.get_kind_display }}</small></div>
+<strong class="{{ entry.kind }}">{% if entry.kind == 'in' %}+{% else %}−{% endif %}{{ entry.display }}</strong>
+<form method="post" action="/hapus/{{ entry.pk }}/" data-confirm="Hapus transaksi ini secara permanen?">{% csrf_token %}<button class="del" aria-label="Hapus {{ entry.title }}" title="Hapus">🗑</button></form>
+</div>
+{% empty %}
+<div class="empty"><div class="art">🌱</div><b>Belum ada transaksi bulan ini</b><p>Mulai catat pemasukan atau pengeluaran pertamamu di formulir.</p></div>
+{% endfor %}
+{% if page.has_other_pages %}
+<nav class="pages">
+{% if page.has_previous %}<a href="?bulan={{ month|date:'Y-m' }}&amp;page={{ page.previous_page_number }}">‹ Lebih baru</a>{% endif %}
+{% if page.has_next %}<a href="?bulan={{ month|date:'Y-m' }}&amp;page={{ page.next_page_number }}">Lebih lama ›</a>{% endif %}
+</nav>
+{% endif %}
+</section>
+</div>
+{% endblock %}

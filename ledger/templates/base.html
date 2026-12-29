@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d4a3d">
+<title>Saku · Keuangan pribadi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%230d4a3d'/%3E%3Cpath d='M8 12h20v4a10 10 0 0 1-20 0Z' fill='%23cbf679'/%3E%3Ccircle cx='22' cy='12' r='5' fill='%23ffaf7d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'saku/css/base.css' %}">
+{% block styles %}{% endblock %}
+<script src="{% static 'saku/js/saku.js' %}" defer></script>
+<main>
+<header>
+<a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0d4a3d"/><path d="M8 12h20v4a10 10 0 0 1-20 0Z" fill="#cbf679"/><circle cx="22" cy="12" r="5" fill="#ffaf7d"/></svg>Saku</a>
+{% if username %}
+<nav aria-label="Akun">
+<a href="/email-pemulihan/" title="Email pemulihan">✉️ <span>Email pemulihan</span></a>
+<a href="{% url 'password_change' %}" title="Ubah kata sandi">🔒 <span>Ubah kata sandi</span></a>
+<form method="post" action="/keluar/" style="margin:0">{% csrf_token %}<button class="light">Keluar</button></form>
+</nav>
+{% endif %}
+</header>
+{% block content %}{% endblock %}
+</main>
+</html>

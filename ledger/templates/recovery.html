@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card rise" style="max-width:480px;margin:4vh auto 0">
+<div style="display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#e3f6d1;font-size:26px;margin-bottom:16px">🔑</div>
+{% if help_only or setup %}
+<h1>{% if setup %}Email pemulihan{% else %}Lupa kata sandi?{% endif %}</h1>
+{% if not ready %}
+<p>Pengiriman email belum aktif. Coba lagi setelah layanan tersedia.</p>
+{% else %}
+{% if pending %}
+<p>Masukkan kode dari email di perangkat ini dalam 10 menit. Jangan bagikan kode kepada siapa pun.</p>
+{% elif setup %}
+{% if address %}<p>Email terverifikasi: <b>{{ address }}</b>. Isi formulir hanya untuk mengganti email.</p>
+{% else %}<p>Verifikasi email agar kamu bisa mengatur ulang kata sandi sendiri.</p>{% endif %}
+{% else %}
+<p>Masukkan nama pengguna dan email yang sudah kamu verifikasi di Saku. Tautan berlaku 15 menit.</p>
+{% endif %}
+<form method="post">
+{% csrf_token %}{{ form.as_div }}
+<button class="primary">{% if pending %}Verifikasi kode{% elif setup %}Kirim kode{% else %}Kirim tautan reset{% endif %}</button>
+{% if pending %}<button class="primary light" formnovalidate name="cancel">Minta kode baru atau ganti email</button>{% endif %}
+</form>
+{% endif %}
+{% elif requested %}
+<h1>Periksa emailmu</h1>
+<p>Jika data cocok dengan akun terverifikasi, cari tautan di kotak masuk atau spam. Tautan berlaku 15 menit. Jika belum diterima, coba lagi setelah satu menit.</p>
+{% elif complete %}
+<h1>Kata sandi berhasil diatur ulang</h1>
+<p>Silakan masuk dengan kata sandi baru.</p>
+{% elif validlink %}
+<h1>Buat kata sandi baru</h1>
+<p>Gunakan minimal 8 karakter. Hindari kata sandi yang umum atau hanya berisi angka.</p>
+<form method="post">
+{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}
+<label for="{{ field.id_for_label }}">{% if forloop.first %}Kata sandi baru{% else %}Ulangi kata sandi baru{% endif %}</label>
+{{ field }}{{ field.errors }}
+{% endfor %}
+<button class="primary">Simpan kata sandi baru</button>
+</form>
+{% else %}
+<h1>Tautan tidak berlaku</h1>
+<p>Tautan salah, sudah digunakan, atau kedaluwarsa. <a href="/lupa-kata-sandi/">Minta tautan baru</a>.</p>
+{% endif %}
+<div style="margin-top:20px;text-align:center">{% if setup %}<a href="/">Ke beranda</a>{% else %}<a href="/masuk/">Kembali ke halaman masuk</a>{% endif %}</div>
+</section>
+{% endblock %}
